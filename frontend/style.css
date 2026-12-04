@@ -1,0 +1,456 @@
+/* Estilo geral e Fundo */
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background-color: #f5f5ef; 
+    color: #202020; 
+    margin: 0; 
+    padding: 20px; 
+    display: flex;
+    justify-content: center;
+}
+
+.container { 
+    width: 100%;
+    max-width: 1000px; 
+    background-color: transparent; 
+    padding: 20px; 
+}
+
+h2 { color: #202020; text-align: center; margin-bottom: 25px; }
+
+/* Barra de Progresso */
+.progress-bar {
+    display: flex;
+    justify-content: space-between;
+    background-color: #f3ece4;
+    padding: 15px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    font-weight: bold;
+    font-size: 0.9em;
+    border: 2px solid #202020;
+}
+.step { color: #888; }
+.step.active { color: #202020; font-weight: 900; }
+
+/* Escondendo/Mostrando telas */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* Container para inputs com dropdown */
+.input-container { position: relative; margin-bottom: 20px; }
+
+/* Inputs Sólidos */
+input, select { 
+    width: 100%; 
+    height: 55px;
+    padding: 15px; 
+    margin: 10px 0; 
+    border: 2px solid #202020; 
+    border-radius: 20px; 
+    box-sizing: border-box; 
+    background-color: #f3ece4; 
+    color: #202020;
+    font-size: 16px;
+    font-weight: 600;
+}
+input:focus, select:focus { outline: none; border-color: #202020; }
+
+/* Estilização do Dropdown/Autocomplete */
+.autocomplete-list {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background-color: #f5f5ef;
+    border: 2px solid #202020;
+    border-radius: 16px;
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    padding: 10px;
+    box-shadow: 8px 8px 0px rgba(32, 32, 32, 0.85); 
+}
+
+.sugestao-item {
+    background-color: #e9e0d4;
+    border: 2px solid #202020;
+    min-height: 55px;
+    padding: 0 20px !important;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 16px;
+    color: #202020;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    transition: all 0.15s ease-in-out;
+}
+
+.sugestao-item:last-child {
+    margin-bottom: 0;
+}
+
+.sugestao-item:hover {
+    background-color: #f3ece4;
+    transform: translate(-3px, -3px);
+    box-shadow: 4px 4px 0px #202020;
+}
+
+.sugestao-item::after {
+    content: "Selecionar ➔";
+    font-size: 14px;
+    font-weight: bold;
+    color: #f5f5ef;
+    background-color: #202020;
+    padding: 6px 14px;
+    border-radius: 8px;
+    opacity: 0; 
+    transform: translateX(-10px);
+    transition: all 0.2s ease-in-out;
+}
+
+.sugestao-item:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Remove visual feio nativo do select */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23202020" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 15px top 50%;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+/* Botões */
+.btn-group { display: flex; gap: 15px; margin-top: 15px; }
+
+button { 
+    flex: 1;
+    padding: 15px; 
+    background-color: #e9e0d4; 
+    color: #202020; 
+    border: 2px solid #202020; 
+    border-radius: 20px; 
+    box-shadow: 4px 4px 0px #202020; 
+    cursor: pointer; 
+    font-size: 16px; 
+    font-weight: bold;
+    transition: 0.1s ease-in-out;
+}
+button:active { 
+    transform: translate(4px, 4px); 
+    box-shadow: 0px 0px 0px #202020; 
+}
+
+/* Lista de Palavras (Visual das caixas na tela de criar) */
+.list-container { list-style: none; padding: 0; max-height: 200px; overflow-y: auto; }
+.list-item { 
+    background-color: #f3ece4; 
+    color: #202020; 
+    margin: 8px 0; 
+    padding: 12px; 
+    border-radius: 15px; 
+    border: 2px solid #202020;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+}
+
+/* Lista de pares: o texto ocupa o espaço livre e os botões ficam sempre fixos à direita */
+.texto-par { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.list-acoes { display: flex; gap: 8px; flex: none; margin-left: 12px; }
+.list-item.em-edicao { background-color: #e9e0d4; border-style: dashed; }
+
+/* Matriz do Jogo: células quadradas de tamanho fixo, iguais em todas as dificuldades.
+   O número de colunas é definido pelo JavaScript (renderizarMatriz). */
+.matriz-grid {
+    display: grid;
+    gap: 3px;
+    width: max-content; /* a grade nunca encolhe: o tamanho das células é fixo */
+    position: relative; /* referência para o balão de confirmação do modo jogo */
+    background-color: #e9e0d4;
+    padding: 10px;
+    border-radius: 15px;
+    border: 2px solid #202020;
+}
+.matriz-cell {
+    width: 32px;
+    height: 32px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f5ef;
+    color: #202020;
+    font-weight: bold;
+    border-radius: 8px;
+    border: 1px solid #202020;
+    font-family: monospace;
+    font-size: 16px;
+}
+
+/* Tela de visualização: dicas à esquerda e grade à direita
+   (para inverter os lados, troque "row" por "row-reverse" em .preview-layout) */
+.container.wide { max-width: 1300px; }
+.preview-layout { display: flex; flex-direction: row; gap: 20px; align-items: flex-start; }
+.painel-perguntas {
+    flex: 0 0 300px;
+    max-height: 546px; /* mesma altura da grade (15 linhas) */
+    overflow-y: auto;
+    overscroll-behavior: contain; /* rolar dentro do painel não rola a página */
+    box-sizing: border-box;
+    background-color: #e9e0d4;
+    border: 2px solid #202020;
+    border-radius: 15px;
+    box-shadow: 4px 4px 0px #202020;
+    padding: 15px;
+    font-size: 13px;
+}
+.painel-perguntas h3 { margin: 0 0 12px; font-size: 16px; text-align: center; }
+.painel-perguntas ul { list-style: none; margin: 0; padding: 0; }
+.painel-perguntas li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #c9bfb1; line-height: 1.4; }
+.painel-perguntas li:last-child { border-bottom: none; }
+.painel-perguntas .cor { display: none; flex: none; width: 16px; height: 16px; margin-top: 2px; border-radius: 4px; border: 1px solid #202020; }
+.painel-perguntas .resposta-par { display: none; margin-top: 4px; font-family: monospace; font-size: 14px; font-weight: bold; }
+.preview-layout.mostrando .painel-perguntas .cor { display: block; }
+.preview-layout.mostrando .painel-perguntas .resposta-par { display: block; }
+.preview-grid-wrap { flex: 1; min-width: 0; overflow-x: auto; }
+
+/* ---------- Modo jogo (professor testando o próprio caça-palavras) ---------- */
+.preview-acoes { max-width: 700px; margin: 0 auto 15px; }
+.barra-jogo {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: center;
+    margin: 0 auto 15px; padding: 10px 15px; max-width: 900px;
+    background-color: #f3ece4; border: 2px solid #202020; border-radius: 15px; font-size: 14px;
+}
+.selo-teste { background-color: #202020; color: #f5f5ef; font-weight: bold; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+#jogo-msg.erro { color: #c0392b; font-weight: bold; }
+#jogo-msg.sucesso { color: #1e8449; font-weight: bold; }
+
+.preview-layout.jogando .matriz-grid { touch-action: none; user-select: none; -webkit-user-select: none; }
+.preview-layout.jogando .matriz-cell { cursor: pointer; }
+.matriz-cell.sel { background-color: #ffd34d !important; }   /* seleção em andamento */
+.matriz-cell.erro { background-color: #f2a7a7 !important; animation: tremer 0.35s; }
+@keyframes tremer { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+
+/* Balão com ✔ / ✖ que aparece ao soltar o botão do mouse */
+.confirmar-selecao {
+    position: absolute; z-index: 5; display: flex; gap: 6px; padding: 4px;
+    transform: translateX(-50%);
+    background-color: #f5f5ef; border: 2px solid #202020; border-radius: 999px;
+    box-shadow: 3px 3px 0 #202020;
+}
+.confirmar-selecao button {
+    flex: none; width: 32px; height: 32px; padding: 0; border-radius: 50%;
+    box-shadow: none; font-size: 16px; line-height: 1;
+}
+.confirmar-selecao .btn-ok { background-color: #9be3a5; }
+.confirmar-selecao .btn-nao { background-color: #f2a7a7; }
+
+/* Dica já encontrada: cor e resposta aparecem, texto riscado */
+.painel-perguntas li.achada .cor, .painel-perguntas li.achada .resposta-par { display: block; }
+.painel-perguntas li.achada .texto-dica { text-decoration: line-through; color: #666; }
+
+/* ---------- Área do aluno: filtros ---------- */
+.filtros-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 15px; }
+.filtro-label { display: block; font-size: 13px; font-weight: bold; margin-bottom: -4px; }
+.filtros-barra { display: flex; justify-content: space-between; align-items: center; margin: 5px 0 10px; font-size: 14px; }
+.btn-pequeno { flex: none; padding: 8px 14px; font-size: 14px; }
+.card-jogo .card-detalhe { font-size: 13px; color: #555; margin-top: 4px; }
+.card-jogo button { flex: none; padding: 8px 22px; font-size: 14px; margin-left: 12px; }
+@media (max-width: 700px) { .filtros-grid { grid-template-columns: 1fr; } }
+
+/* Busca por código: campo fino, à direita, abaixo de "Dificuldade", com a lupa dentro do campo */
+.busca-codigo { grid-column: 2; justify-self: end; width: 50%; min-width: 230px; }
+.campo-busca { position: relative; }
+.campo-busca input {
+    height: 40px; margin: 8px 0; padding: 0 44px 0 14px;
+    border-radius: 14px; font-size: 15px;
+    text-transform: uppercase; letter-spacing: 2px;
+}
+.campo-busca input::placeholder { text-transform: none; letter-spacing: 0; font-weight: 600; opacity: 0.55; }
+.btn-lupa {
+    position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px; padding: 0; flex: none;
+    background: transparent; border: none; box-shadow: none; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+}
+.btn-lupa:hover { background-color: rgba(32, 32, 32, 0.1); }
+.btn-lupa:active { transform: translateY(-50%); box-shadow: none; }
+.codigo-msg { min-height: 18px; margin: -2px 0 4px 4px; font-size: 13px; font-weight: 600; color: #c0392b; }
+@media (max-width: 700px) { .busca-codigo { grid-column: 1; justify-self: stretch; width: 100%; min-width: 0; } }
+
+/* Código do jogo (tela do professor) */
+.codigo-jogo { font-family: monospace; font-size: 1.1em; letter-spacing: 2px; background-color: #f3ece4; border: 2px solid #202020; border-radius: 8px; padding: 1px 8px; }
+.preview-codigo { text-align: center; margin: -10px 0 15px; font-size: 14px; }
+.btn-copiar { margin-left: 8px; padding: 4px 12px; font-size: 13px; box-shadow: 2px 2px 0 #202020; border-radius: 12px; }
+.card-codigo { font-size: 13px; margin-top: 4px; display: flex; align-items: center; gap: 6px; }
+
+/* Telas estreitas: dicas em cima, grade embaixo */
+@media (max-width: 900px) {
+    .preview-layout { flex-direction: column; }
+    .painel-perguntas { flex: none; width: 100%; max-height: 220px; }
+    .preview-grid-wrap { width: 100%; }
+}
+
+/* Tooltip de Importação de Arquivo */
+.tooltip-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: help;
+}
+
+.tooltip-icon {
+    background-color: #202020;
+    color: #f5f5ef;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.tooltip-text {
+    visibility: hidden;
+    width: 220px;
+    background-color: #202020;
+    color: #f5f5ef;
+    text-align: left;
+    border-radius: 10px;
+    padding: 12px;
+    position: absolute;
+    z-index: 10;
+    bottom: 130%; 
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+    font-size: 13px;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+    line-height: 1.5;
+}
+
+/* Setinha apontando para baixo no balão do tooltip */
+.tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: #202020 transparent transparent transparent;
+}
+
+.tooltip-container:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Interatividade das Dicas (Modo Jogo)*/
+.preview-layout.jogando .painel-perguntas li {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hover em dicas que ainda não foram achadas */
+.preview-layout.jogando .painel-perguntas li:hover:not(.achada) {
+    background-color: #f5f5ef;
+    transform: translateX(4px);
+}
+
+.painel-perguntas li.selecionada {
+    background-color: #ffd34d !important;
+    border: 2px solid #202020;
+    border-radius: 10px;
+    box-shadow: 3px 3px 0px #202020;
+    transform: translateX(5px);
+    padding: 10px;
+    margin: 5px 0;
+}
+
+/* ---------- Janela de aviso / confirmação ---------- */
+.modal-overlay {
+    position: fixed; inset: 0; z-index: 2000;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    background-color: rgba(32, 32, 32, 0.55);
+    animation: modal-fundo 0.15s ease-out;
+}
+.modal-overlay[hidden] { display: none; }
+.modal {
+    width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; box-sizing: border-box;
+    text-align: center; padding: 28px 26px 22px;
+    background-color: #f5f5ef; border: 2px solid #202020; border-radius: 20px;
+    box-shadow: 6px 6px 0 #202020;
+    animation: modal-entrada 0.18s ease-out;
+}
+.modal-icone {
+    width: 48px; height: 48px; margin: 0 auto 12px; border: 2px solid #202020; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 900; background-color: #cfe3f7;
+}
+.modal[data-tipo="sucesso"] .modal-icone { background-color: #9be3a5; }
+.modal[data-tipo="erro"] .modal-icone { background-color: #f2a7a7; }
+.modal[data-tipo="aviso"] .modal-icone { background-color: #ffd34d; }
+.modal-titulo { margin: 0 0 10px; font-size: 20px; }
+.modal-corpo { margin: 0 0 22px; font-size: 15px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.modal-acoes { display: flex; gap: 12px; justify-content: center; }
+.modal-acoes button { flex: 1 1 0; max-width: 200px; padding: 12px 16px; }
+.modal-acoes .modal-perigo { background-color: #e74c3c; color: #f5f5ef; }
+.modal-acoes button:focus-visible { outline: 3px solid #3498db; outline-offset: 2px; }
+@keyframes modal-fundo { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-entrada { from { opacity: 0; transform: translateY(-8px) scale(0.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .modal-overlay, .modal { animation: none; } }
+
+/* ---------- Configurações e Créditos ---------- */
+.cfg-card { background-color: #f3ece4; border: 2px solid #202020; border-radius: 20px; padding: 20px 24px; box-shadow: 4px 4px 0 #202020; }
+.cfg-card h3 { margin: 0 0 12px; font-size: 16px; }
+.cfg-linha { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 12px 0; border-bottom: 1px solid #c9bfb1; font-weight: 600; }
+.cfg-linha.desativada { opacity: 0.45; }
+.cfg-testes { display: flex; gap: 10px; }
+.cfg-nota { font-size: 12px; color: #666; margin: 14px 0 0; }
+.cfg-volume-wrap { display: flex; align-items: center; gap: 12px; }
+.cfg-volume-wrap input[type="range"] { width: 180px; height: auto; margin: 0; padding: 0; border: none; background: transparent; accent-color: #202020; }
+#cfg-volume-valor { min-width: 44px; text-align: right; font-weight: bold; }
+button:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+button:disabled:active { transform: none; }
+
+/* chave liga/desliga (as regras gerais de "input" do site são anuladas aqui dentro) */
+.switch { position: relative; display: inline-block; width: 56px; height: 30px; flex: none; }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: none; opacity: 0; cursor: pointer; z-index: 1; }
+.switch-trilho { position: absolute; inset: 0; border: 2px solid #202020; border-radius: 999px; background-color: #e9e0d4; transition: background-color 0.15s; }
+.switch-trilho::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background-color: #202020; transition: transform 0.15s; }
+.switch input:checked + .switch-trilho { background-color: #9be3a5; }
+.switch input:checked + .switch-trilho::after { transform: translateX(26px); }
+.switch input:focus-visible + .switch-trilho { outline: 3px solid #3498db; outline-offset: 2px; }
+
+.creditos-card p { line-height: 1.6; margin: 0 0 16px; }
+.creditos-card .cfg-nota { margin-top: 4px; }
+.creditos-lista { margin: 0 0 16px; padding-left: 22px; line-height: 1.8; }
+.creditos-prof { font-weight: bold; }
+@media (max-width: 520px) { .cfg-volume-wrap input[type="range"] { width: 120px; } }
+
+/* ---------- Perfil e Histórico do aluno ---------- */
+.titulo-historico { margin: 22px 0 6px; font-size: 16px; }
+#screen-historico .cfg-linha:last-child { border-bottom: none; }
+.card-partida .pontos-partida {
+    flex: none; margin-left: 12px; min-width: 64px; text-align: center;
+    font-weight: 900; font-size: 18px; font-family: monospace;
+    background-color: #9be3a5; border: 2px solid #202020; border-radius: 12px; padding: 6px 10px;
+}
+.card-partida .pontos-partida.negativa { background-color: #f2a7a7; }
+.card-partida .pontos-partida small { display: block; font-family: inherit; font-size: 10px; font-weight: bold; letter-spacing: 1px; }

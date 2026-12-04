@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>WordHunt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body> 
+    <div class="container">
+        <!-- TELA MENU PROFESSOR -->
+        <div id="screen-menu-prof" class="screen">
+            <h2>Painel do Professor</h2>
+            <div class="btn-group" style="flex-direction: column;">
+                <button onclick="carregarMeusJogos()">Visualizar Meus Caça-Palavras</button>
+                <button onclick="iniciarCriacao()">Criar Novo Caça-Palavras</button>
+                <button onclick="abrirConfiguracoes()">Configurações</button>
+                <button onclick="abrirCreditos()">Créditos</button>
+            </div>
+        </div>
+
+        <!-- TELA LISTAGEM DE JOGOS -->
+        <div id="screen-meus-jogos" class="screen">
+            <h2>Meus Caça-Palavras</h2>
+            <ul id="lista-meus-jogos" class="list-container" style="max-height: 400px;"></ul>
+            <button class="btn-voltar" style="margin-top: 20px;" onclick="voltarAoMenu()">Voltar à Página Inicial</button>
+        </div>
+
+        <!-- TELA MENU ALUNO -->
+        <div id="screen-menu-aluno" class="screen">
+            <h2>Painel do Aluno</h2>
+            <div class="btn-group" style="flex-direction: column;">
+                <button onclick="abrirFiltrosAluno()">Jogar</button>
+                <button onclick="abrirHistorico()">Perfil e Histórico</button>
+                <button onclick="abrirConfiguracoes()">Configurações</button>
+                <button onclick="abrirCreditos()">Créditos</button>
+            </div>
+        </div>
+
+        <!-- TELA FILTROS DO ALUNO (RN05): código, professor, disciplina, assunto e dificuldade -->
+        <div id="screen-filtros-aluno" class="screen">
+            <h2>Escolha um Caça-Palavras</h2>
+
+            <div class="filtros-grid">
+                <div>
+                    <label class="filtro-label" for="filtro-professor">Professor</label>
+                    <select id="filtro-professor" onchange="atualizarFiltrosAluno()"></select>
+                </div>
+                <div>
+                    <label class="filtro-label" for="filtro-disciplina">Disciplina</label>
+                    <select id="filtro-disciplina" onchange="atualizarFiltrosAluno()"></select>
+                </div>
+                <div>
+                    <label class="filtro-label" for="filtro-assunto">Assunto</label>
+                    <select id="filtro-assunto" onchange="atualizarFiltrosAluno()"></select>
+                </div>
+                <div>
+                    <label class="filtro-label" for="filtro-dificuldade">Dificuldade</label>
+                    <select id="filtro-dificuldade" onchange="atualizarFiltrosAluno()"></select>
+                </div>
+                <!-- Busca direta pelo código: abaixo de Dificuldade, à direita, com a lupa dentro do campo -->
+                <div class="busca-codigo">
+                    <label class="filtro-label" for="filtro-codigo">Código do jogo</label>
+                    <div class="campo-busca">
+                        <input type="text" id="filtro-codigo" placeholder="Ex: K7M4QX" maxlength="10"
+                               autocomplete="off" autocapitalize="characters" spellcheck="false"
+                               oninput="formatarCampoCodigo(this)" onkeydown="if (event.key === 'Enter') buscarPorCodigo()">
+                        <button type="button" class="btn-lupa" onclick="buscarPorCodigo()" title="Buscar pelo código" aria-label="Buscar pelo código">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#202020" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                                <circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="codigo-msg" class="codigo-msg"></div>
+                </div>
+            </div>
+            <div class="filtros-barra">
+                <span id="filtros-total"></span>
+                <button class="btn-voltar btn-pequeno" onclick="limparFiltrosAluno()">Limpar filtros</button>
+            </div>
+            <ul id="lista-jogos-aluno" class="list-container" style="max-height: 420px;"></ul>
+            <button class="btn-voltar" style="margin-top: 20px;" onclick="voltarAoMenu()">Voltar à Página Inicial</button>
+        </div>
+
+        <!-- TELA PERFIL E HISTÓRICO DO ALUNO (RN06 / UC-05) -->
+        <div id="screen-historico" class="screen">
+            <h2>Perfil e Histórico</h2>
+            <div class="cfg-card">
+                <h3>Perfil</h3>
+                <div class="cfg-linha"><span>Nome</span><b id="perfil-nome"></b></div>
+                <div class="cfg-linha"><span>E-mail</span><b id="perfil-email"></b></div>
+                <div class="cfg-linha"><span>Partidas concluídas</span><b id="perfil-partidas">0</b></div>
+                <div class="cfg-linha"><span>Melhor pontuação</span><b id="perfil-melhor">-</b></div>
+            </div>
+            <h3 class="titulo-historico">Histórico de partidas</h3>
+            <ul id="lista-historico" class="list-container" style="max-height: 420px;"></ul>
+            <button class="btn-voltar" style="margin-top: 20px;" onclick="voltarDoMenuSecundario()">Voltar à Página Inicial</button>
+        </div>
+
+        <!-- TELA CONFIGURAÇÕES (sons) -->
+        <div id="screen-config" class="screen">
+            <h2>Configurações</h2>
+            <div class="cfg-card">
+                <h3>Sons</h3>
+                <div class="cfg-linha">
+                    <span id="cfg-sons-rotulo">Efeitos sonoros</span>
+                    <label class="switch">
+                        <input type="checkbox" id="cfg-sons" aria-labelledby="cfg-sons-rotulo" onchange="alterarSons(this.checked)">
+                        <span class="switch-trilho"></span>
+                    </label>
+                </div>
+                <div class="cfg-linha" id="cfg-linha-volume">
+                    <label for="cfg-volume">Volume</label>
+                    <div class="cfg-volume-wrap">
+                        <input type="range" id="cfg-volume" min="0" max="100" step="5" oninput="alterarVolume(this.value)">
+                        <span id="cfg-volume-valor">80%</span>
+                    </div>
+                </div>
+                <div class="cfg-linha" id="cfg-linha-teste">
+                    <span>Testar</span>
+                    <div class="cfg-testes">
+                        <button type="button" id="cfg-teste-correto" class="btn-pequeno" onclick="testarSom('correto')">▶ Acerto</button>
+                        <button type="button" id="cfg-teste-incorreto" class="btn-pequeno" onclick="testarSom('incorreto')">▶ Erro</button>
+                    </div>
+                </div>
+                <p class="cfg-nota">As configurações ficam salvas neste navegador.</p>
+            </div>
+            <button class="btn-voltar" style="margin-top: 20px;" onclick="voltarDoMenuSecundario()">Voltar à Página Inicial</button>
+        </div>
+
+        <!-- TELA CRÉDITOS (o texto e os nomes ficam na constante CREDITOS do script.js) -->
+        <div id="screen-creditos" class="screen">
+            <h2>Créditos</h2>
+            <div class="cfg-card creditos-card">
+                <p id="creditos-descricao"></p>
+                <h3>Desenvolvido por</h3>
+                <ul id="creditos-equipe" class="creditos-lista"></ul>
+                <h3>Professor da disciplina</h3>
+                <p id="creditos-professor" class="creditos-prof"></p>
+                <p id="creditos-disciplina" class="cfg-nota"></p>
+            </div>
+            <button class="btn-voltar" style="margin-top: 20px;" onclick="voltarDoMenuSecundario()">Voltar à Página Inicial</button>
+        </div>
+
+        <!-- BARRA DE PROGRESSO -->
+        <div id="progress-bar" class="progress-bar" style="display: none;">
+            <div class="step" id="step-ind-1">1. Disciplina</div>
+            <div class="step" id="step-ind-2">2. Assunto</div>
+            <div class="step" id="step-ind-3">3. Dificuldade</div>
+            <div class="step" id="step-ind-4">4. Palavras</div>
+        </div>
+
+        <!-- PASSO 1 -->
+        <div id="screen-step1" class="screen">
+            <h2>Escolha ou Crie a Disciplina</h2>
+            <div class="input-container">
+                <input type="text" id="input-disciplina" placeholder="Ex: Química" autocomplete="off" oninput="filtrarDropdown('disciplina')">
+                <ul id="dropdown-disciplina" class="autocomplete-list list-container" style="display: none;"></ul>
+            </div>
+            
+            <div id="disciplinas-existentes-container" style="display: none; margin-bottom: 20px;">
+                <h3 style="font-size: 14px; color: #202020; margin-bottom: 10px;">Disciplinas já cadastradas:</h3>
+                <ul id="lista-disciplinas-existentes" style="max-height: 200px; overflow-y: auto; padding: 5px; margin: 0; list-style: none;">
+                </ul>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-voltar" onclick="voltarAoMenu()">⬅ Cancelar</button>
+                <button onclick="goToStep(2)">Avançar ➔</button>
+            </div>
+        </div>
+
+        <!-- PASSO 2 -->
+        <div id="screen-step2" class="screen">
+            <h2>Escolha ou Crie o Assunto</h2>
+            <div class="input-container">
+                <input type="text" id="input-assunto" placeholder="Ex: Estrutura Atômica" autocomplete="off" oninput="filtrarDropdown('assunto')">
+                <ul id="dropdown-assunto" class="autocomplete-list list-container" style="display: none;"></ul>
+            </div>
+            
+            <div id="assuntos-existentes-container" style="display: none; margin-bottom: 20px;">
+                <h3 style="font-size: 14px; color: #202020; margin-bottom: 10px;">Assuntos já cadastrados nesta disciplina:</h3>
+                <ul id="lista-assuntos-existentes" style="max-height: 200px; overflow-y: auto; padding: 5px; margin: 0; list-style: none;">
+                </ul>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-voltar" onclick="goToStep(1)">⬅ Voltar</button>
+                <button onclick="goToStep(3)">Avançar ➔</button>
+            </div>
+        </div>
+
+        <!-- PASSO 3 -->
+        <div id="screen-step3" class="screen">
+            <h2>Selecione a Dificuldade</h2>
+            <select id="select-dificuldade">
+                <option value="Fácil">Fácil (Sem diagonal ou invertida)</option>
+                <option value="Médio">Médio</option>
+                <option value="Difícil">Difícil</option>
+            </select>
+            <div class="btn-group">
+                <button class="btn-voltar" onclick="goToStep(2)">⬅ Voltar</button>
+                <button onclick="goToStep(4)">Avançar ➔</button>
+            </div>
+        </div>
+
+        <!-- PASSO 4 -->
+        <div id="screen-step4" class="screen">
+            <h2>Cadastro de Palavras e Dicas</h2>
+            <p style="text-align: center; margin-top: 0;">Cadastre de 10 a <span class="word-max">15</span> palavras. Atuais: <span id="word-count" style="color: #202020; font-weight: bold;">0</span>/<span class="word-max">15</span></p>
+            
+            <input type="text" id="input-pergunta" placeholder="Digite a Dica ou Pergunta" autocomplete="off">
+            <input type="text" id="input-resposta" placeholder="Digite a Resposta (Uma única palavra)" autocomplete="off">
+            
+            <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 25px;">
+                <button id="btn-add-par" onclick="addWord()" style="flex: none; width: 250px;">Adicionar Par (OK) ✔</button>
+                <button id="btn-cancelar-edicao" class="btn-voltar" style="display: none; flex: none; width: 200px;" onclick="cancelarEdicao()">Cancelar edição</button>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #202020; padding-bottom: 10px; margin-bottom: 15px;">
+                <h3 style="margin: 0; font-size: 16px; color: #202020;">Palavras Cadastradas</h3>
+                
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="tooltip-container">
+                        <span class="tooltip-icon">?</span>
+                        <div class="tooltip-text">
+                            <b>Formato do arquivo .txt:</b><br>
+                            Dica;Resposta<br><br>
+                            <i>Exemplo:</i><br>
+                            Maior planeta do sistema solar;Júpiter
+                        </div>
+                    </div>
+                    
+                    <input type="file" id="input-arquivo-txt" accept=".txt" style="display: none;" onchange="importarArquivoTXT(event)">
+                    <button onclick="document.getElementById('input-arquivo-txt').click()" style="flex: none; padding: 8px 15px; font-size: 14px; margin: 0;">
+                        Importar arquivo .txt
+                    </button>
+                </div>
+            </div>
+
+            <ul id="lista-palavras" class="list-container"></ul>
+            
+            <div class="btn-group" style="margin-top: 20px;">
+                <button class="btn-voltar" onclick="goToStep(3)">⬅ Voltar</button>
+                <button onclick="salvarJogo()">Salvar Jogo!</button>
+            </div>
+        </div>
+
+        <!-- TELA DE PREVIEW (Para Criação e Visualização) -->
+        <div id="screen-preview" class="screen">
+            <h2 id="preview-title">Jogo Salvo com Sucesso!</h2>
+            <!-- Só o professor vê: é o código para divulgar aos alunos -->
+            <div id="preview-codigo" class="preview-codigo" style="display: none;">
+                Código do jogo: <b id="preview-codigo-valor" class="codigo-jogo"></b>
+                <button type="button" id="btn-copiar-codigo" class="btn-pequeno btn-copiar">Copiar</button>
+            </div>
+            <div class="btn-group preview-acoes">
+                <button id="btn-toggle-respostas" onclick="alternarRespostas()">👁 Mostrar respostas na grade</button>
+                <button id="btn-jogar" onclick="clicouJogar()">🎮 Jogar este caça-palavras</button>
+            </div>
+            <!-- Aparece só no modo jogo (professor testando: sem pontuação) -->
+            <div id="barra-jogo" class="barra-jogo" style="display: none;">
+                <span class="selo-teste">MODO TESTE</span>
+                <span>Encontradas: <b id="jogo-contador">0/0</b></span>
+                <span id="jogo-pontos-wrap">Pontuação: <b id="jogo-pontos">0</b></span>
+                <span id="jogo-msg">Arraste da primeira à última letra e confirme com ✔</span>
+            </div>
+            <div id="preview-layout" class="preview-layout">
+                <aside class="painel-perguntas">
+                    <h3>Dicas</h3>
+                    <ul id="lista-perguntas-preview"></ul>
+                </aside>
+                <div class="preview-grid-wrap">
+                    <div id="matriz-preview" class="matriz-grid"></div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: center;">
+                <button id="btn-preview-voltar" style="margin-top: 30px; max-width: 400px;" onclick="voltarAoMenu()">Voltar à Página Inicial</button>
+            </div>
+        </div>
+    </div>
+    <!-- JANELA DE AVISO / CONFIRMAÇÃO (no lugar do alert e do confirm do navegador) -->
+    <div id="modal-overlay" class="modal-overlay" hidden>
+        <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-titulo" aria-describedby="modal-corpo" data-tipo="info">
+            <div id="modal-icone" class="modal-icone" aria-hidden="true">i</div>
+            <h3 id="modal-titulo" class="modal-titulo"></h3>
+            <p id="modal-corpo" class="modal-corpo"></p>
+            <div id="modal-acoes" class="modal-acoes"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
